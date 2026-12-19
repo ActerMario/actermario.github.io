@@ -60,6 +60,8 @@ PROYECTOS = [
         "resumen": "La continuación de <b>SMM:WE 2</b>, el proyecto que empezó vene (VeneFran) y que sigo con su permiso.",
         "botones": [("Muy pronto", None, "gris")],
         "galeria": [
+            ("img/capturas/smmwe2-editor.jpg", "El editor nuevo, aquí con el estilo Super Mario World en un castillo."),
+            ("img/capturas/smmwe2-ajustes.jpg", "La pantalla de ajustes, con la elección de personaje."),
             ("img/capturas/smmwe2-sprites.png", "Algunos de los gráficos de SMM:WE 2."),
             ("img/capturas/smmwe2-fondos.png", "Fondos de los distintos temas."),
         ],
