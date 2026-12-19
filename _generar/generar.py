@@ -234,9 +234,8 @@ PREGUNTAS = {
     ],
 }
 
-# Pregunta que sale en todos los proyectos, con el logo de Noentiendo
+# Pregunta que sale en todos los proyectos
 PREGUNTA_NINTENDO = ("¿Esto es de Nintendo?",
-    '<p><img class="noentiendo" src="img/noentiendo.png" alt="Logo de Noentiendo" width="240" height="48"></p>'
     "<p>No. Son proyectos de fans, gratis y sin ánimo de lucro, y no tienen nada que ver con Nintendo. "
     "Super Mario y sus personajes son de Nintendo.</p>")
 
@@ -359,6 +358,8 @@ def main():
                    '      <p class="cargando">Cargando novedades…</p>\n    </div>\n  </section>\n') % (p["novedades"], p["nombre"])
         lista = PREGUNTAS.get(p["archivo"], []) + [PREGUNTA_NINTENDO]
         preguntas = ('  <section>\n    <h2 class="titulo-seccion"><span class="interrogacion bloque" aria-hidden="true"></span>Preguntas</h2>\n'
+                     '    <div class="cabecera-preguntas"><img class="noentiendo" src="img/noentiendo.png" alt="Noentiendo" width="360" height="72">'
+                     '<p>¿No entiendes algo? Aquí tienes las respuestas.</p></div>\n'
                      '    <div class="preguntas">\n%s\n    </div>\n  </section>\n') % "\n".join(
             '      <details class="pregunta"><summary>%s</summary><div class="respuesta">%s</div></details>' % (q, r) for q, r in lista)
         otros = "\n".join(

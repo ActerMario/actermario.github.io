@@ -484,6 +484,11 @@ code { background: #f1eaf9; padding: 1px 5px; border-radius: 5px; font-size: .9e
 .pregunta[open] summary::after { content: "−"; }
 .pregunta[open] summary { border-bottom: 3px dashed #e3d6f3; color: var(--morado); }
 .respuesta { padding: 4px 20px 10px; }
-.noentiendo { display: block; width: min(240px, 100%); height: auto; margin: 8px 0 0; }
+.cabecera-preguntas {
+  background: var(--blanco); border: var(--borde); border-radius: 18px; box-shadow: 0 8px 0 var(--tinta);
+  padding: 22px 20px 16px; margin-bottom: 18px; text-align: center;
+}
+.noentiendo { display: block; width: min(360px, 100%); height: auto; margin: 0 auto; }
+.cabecera-preguntas p { margin: 12px 0 0; font-weight: 700; font-size: 1.1rem; }
 .titulo-seccion .interrogacion { width: 40px; height: 40px; background-size: auto 100%; animation: anim4-40 .8s steps(4) infinite; }
 @keyframes anim4-40 { to { background-position: -160px 0; } }
