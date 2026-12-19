@@ -64,6 +64,7 @@ PROYECTOS = [
         "galeria": [
             ("img/capturas/smmwe2-titulo.jpg", "La pantalla de título de SMM:WE 2 (en Navidad, con gorro)."),
             ("img/capturas/smmwe2-editor.jpg", "El editor nuevo, aquí con el estilo Super Mario World en un castillo."),
+            ("img/capturas/smmwe2-castillo.jpg", "Jugando un nivel en el castillo, con el estilo NSMBU en alta resolución."),
             ("img/capturas/smmwe2-ajustes.jpg", "La pantalla de ajustes, con la elección de personaje."),
             ("img/capturas/smmwe2-advertencia.jpg", "La advertencia del principio: es un fangame de fans para fans."),
             ("img/capturas/smmwe2-graficos.png", "Algunos de los gráficos de SMM:WE 2, con el estilo NSMBU en alta resolución."),
