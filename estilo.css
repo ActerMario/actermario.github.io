@@ -506,3 +506,31 @@ code { background: #f1eaf9; padding: 1px 5px; border-radius: 5px; font-size: .9e
 .ico-zip { background-image: url("img/iconos/zip.png"); }
 .titulo-seccion .ico-estrella { width: 36px; height: 36px; }
 .cinta .ico-estrella { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+
+/* ---------- Markdown de GitHub en las novedades ---------- */
+.version-cuerpo :is(h1, h2, h3, h4, h5, h6) { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--morado); margin: 16px 0 6px; line-height: 1.25; }
+.version-cuerpo h1 { font-size: 1.35rem; }
+.version-cuerpo h2 { font-size: 1.2rem; }
+.version-cuerpo :is(h3, h4, h5, h6) { font-size: 1.08rem; }
+.version-cuerpo ol { padding-left: 24px; margin: 6px 0; }
+.version-cuerpo li > :is(p, ul, ol) { margin: 2px 0; }
+.version-cuerpo ol li::marker { color: var(--morado); font-weight: 700; }
+.version-cuerpo pre {
+  background: var(--tinta); color: #f4ecff; border-radius: 10px; padding: 12px 14px;
+  overflow-x: auto; font-size: .9rem;
+}
+.version-cuerpo pre code { background: none; padding: 0; color: inherit; }
+.version-cuerpo :not(pre) > code { background: #efe6fb; border-radius: 6px; padding: 1px 6px; font-size: .92em; }
+.version-cuerpo blockquote {
+  margin: 10px 0; padding: 6px 14px; border-left: 5px solid var(--amarillo);
+  background: #fff8d6; border-radius: 0 10px 10px 0;
+}
+.version-cuerpo img { max-width: 100%; height: auto; border-radius: 8px; }
+.version-cuerpo table { border-collapse: collapse; margin: 10px 0; display: block; overflow-x: auto; }
+.version-cuerpo :is(th, td) { border: 2px solid #e3d6f3; padding: 6px 10px; text-align: left; }
+.version-cuerpo th { background: #f4ecff; }
+.version-cuerpo hr { border: 0; border-top: 3px dashed #e3d6f3; margin: 14px 0; }
+.version-cuerpo input[type="checkbox"] { margin-right: 6px; }
+.version-cuerpo .markdown-alert { border-left: 5px solid var(--morado); background: #f4ecff; padding: 6px 14px; border-radius: 0 10px 10px 0; margin: 10px 0; }
+.version-cuerpo .markdown-alert-title { font-weight: 700; }
+.version-cuerpo .markdown-alert svg, .version-cuerpo .octicon { display: none; }

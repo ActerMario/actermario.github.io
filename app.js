@@ -103,15 +103,36 @@
     return html;
   }
 
+  // HTML que genera GitHub a partir del Markdown (ya viene saneado por GitHub):
+  // se le quitan por si acaso scripts y atributos on*, y los enlaces abren en otra pestaña
+  function limpiar(html) {
+    var caja = document.createElement("template");
+    caja.innerHTML = html;
+    var d = caja.content;
+    Array.prototype.forEach.call(d.querySelectorAll("script,style,iframe,object,embed,form"), function (e) { e.remove(); });
+    Array.prototype.forEach.call(d.querySelectorAll("*"), function (e) {
+      Array.prototype.slice.call(e.attributes).forEach(function (a) {
+        if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
+      });
+    });
+    Array.prototype.forEach.call(d.querySelectorAll("a[href]"), function (a) {
+      a.target = "_blank"; a.rel = "noopener";
+    });
+    Array.prototype.forEach.call(d.querySelectorAll("img"), function (i) { i.loading = "lazy"; });
+    var div = document.createElement("div");
+    div.appendChild(d);
+    return div.innerHTML;
+  }
+
   // ---------- GitHub ----------
   function pedir(repo) {
-    var clave = "rel:" + repo;
+    var clave = "rel3:" + repo;
     try {
       var g = JSON.parse(localStorage.getItem(clave) || "null");
       if (g && Date.now() - g.t < CACHE_MIN * 60000) return Promise.resolve(g.d);
     } catch (e) {}
     return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
-      headers: { "Accept": "application/vnd.github+json" }
+      headers: { "Accept": "application/vnd.github.full+json" }
     }).then(function (r) {
       if (!r.ok) throw new Error("GitHub respondió " + r.status);
       return r.json();
@@ -119,7 +140,7 @@
       d = d.filter(function (x) { return !x.draft; }).map(function (x) {
         return {
           tag: x.tag_name, nombre: x.name || x.tag_name, url: x.html_url,
-          fecha: x.published_at, cuerpo: x.body || "", pre: x.prerelease,
+          fecha: x.published_at, cuerpo: x.body || "", html: x.body_html || "", pre: x.prerelease,
           archivos: (x.assets || []).map(function (a) {
             return { nombre: a.name, url: a.browser_download_url, tam: a.size };
           })
@@ -163,7 +184,7 @@
       return;
     }
     var html = lista.slice(0, MAX_VERSIONES).map(function (r, i) {
-      var cuerpo = markdown(r.cuerpo);
+      var cuerpo = r.html ? limpiar(r.html) : markdown(r.cuerpo);
       var largo = r.cuerpo.length > 900;
       return '<article class="version' + (largo ? " plegada" : "") + '">' +
         '<div class="version-cabeza">' +
