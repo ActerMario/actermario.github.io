@@ -132,8 +132,8 @@
 
   function botonesArchivos(arch) {
     return arch.map(function (a) {
-      var icono = /\.apk$/i.test(a.nombre) ? "📱" : /\.zip$/i.test(a.nombre) ? "🗜" : "⬇";
-      return '<a class="boton boton-blanco" href="' + esc(a.url) + '">' + icono + " " +
+      var icono = '<span class="ico ico-' + (/\.apk$/i.test(a.nombre) ? "movil" : /\.zip$/i.test(a.nombre) ? "zip" : "descargar") + '" aria-hidden="true"></span>';
+      return '<a class="boton boton-blanco" href="' + esc(a.url) + '">' + icono +
         esc(a.nombre) + " <small>(" + tamano(a.tam) + ")</small></a>";
     }).join("");
   }

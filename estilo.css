@@ -492,3 +492,17 @@ code { background: #f1eaf9; padding: 1px 5px; border-radius: 5px; font-size: .9e
 .cabecera-preguntas p { margin: 12px 0 0; font-weight: 700; font-size: 1.1rem; }
 .titulo-seccion .interrogacion { width: 40px; height: 40px; background-size: auto 100%; animation: anim4-40 .8s steps(4) infinite; }
 @keyframes anim4-40 { to { background-position: -160px 0; } }
+
+/* ---------- iconos pixelados ---------- */
+.ico {
+  display: inline-block; width: 24px; height: 24px; flex-shrink: 0;
+  background: center / 100% 100% no-repeat; image-rendering: pixelated;
+}
+.ico-jugar { background-image: url("img/iconos/jugar.png"); }
+.ico-descargar { background-image: url("img/iconos/descargar.png"); }
+.ico-info { background-image: url("img/iconos/info.png"); }
+.ico-estrella { background-image: url("img/iconos/estrella.png"); }
+.ico-movil { background-image: url("img/iconos/movil.png"); }
+.ico-zip { background-image: url("img/iconos/zip.png"); }
+.titulo-seccion .ico-estrella { width: 36px; height: 36px; }
+.cinta .ico-estrella { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }

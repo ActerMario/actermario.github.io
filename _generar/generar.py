@@ -17,8 +17,8 @@ PROYECTOS = [
         "etiquetas": [("Disponible", "verde"), ("Versión …", "version")],
         "resumen": "El port de <b>Super Mario Maker: World Engine 3.5.1</b> para el navegador, igual que la 3.5.1 original pero con online, multijugador y muchas cosas nuevas.",
         "botones": [
-            ("▶ Jugar ahora", "https://actermario.github.io/SMMWE-web/", "amarillo"),
-            ("⬇ Descargar", "https://github.com/ActerMario/SMMWE-web/releases/latest", "azul"),
+            ("<span class='ico ico-jugar' aria-hidden='true'></span>Jugar ahora", "https://actermario.github.io/SMMWE-web/", "amarillo"),
+            ("<span class='ico ico-descargar' aria-hidden='true'></span>Descargar", "https://github.com/ActerMario/SMMWE-web/releases/latest", "azul"),
             ("Código", "https://github.com/ActerMario/SMMWE-web", "blanco"),
         ],
         "galeria": [
@@ -115,7 +115,7 @@ PROYECTOS = [
         "etiquetas": [("Disponible", "verde")],
         "resumen": "El clásico logo de DVD rebotando por la pantalla, como app de Windows y como salvapantallas.",
         "botones": [
-            ("⬇ Descargar", "https://github.com/ActerMario/DVD-Bouncing-Logo/releases/latest", "azul"),
+            ("<span class='ico ico-descargar' aria-hidden='true'></span>Descargar", "https://github.com/ActerMario/DVD-Bouncing-Logo/releases/latest", "azul"),
             ("Código", "https://github.com/ActerMario/DVD-Bouncing-Logo", "blanco"),
         ],
         "galeria": [
@@ -147,7 +147,7 @@ PROYECTOS = [
         "etiquetas": [("Disponible", "verde")],
         "resumen": "Sopas de letras para jugar en el navegador, con biblioteca por temas y para crear las tuyas.",
         "botones": [
-            ("▶ Jugar", "https://actermario.github.io/Sopas-de-Letras/", "amarillo"),
+            ("<span class='ico ico-jugar' aria-hidden='true'></span>Jugar", "https://actermario.github.io/Sopas-de-Letras/", "amarillo"),
             ("Código", "https://github.com/ActerMario/Sopas-de-Letras", "blanco"),
         ],
         "galeria": [
@@ -174,7 +174,7 @@ PROYECTOS = [
         "etiquetas": [("Disponible", "verde")],
         "resumen": "Una IA con la que puedes hablar escribiendo o con el micrófono, y que te contesta con su propia voz.",
         "botones": [
-            ("▶ Abrir", "https://actermario.github.io/TalkToVerity/", "amarillo"),
+            ("<span class='ico ico-jugar' aria-hidden='true'></span>Abrir", "https://actermario.github.io/TalkToVerity/", "amarillo"),
             ("Código", "https://github.com/ActerMario/TalkToVerity", "blanco"),
         ],
         "galeria": [
@@ -349,7 +349,7 @@ def main():
             % (src, src, html.escape(txt, quote=True), txt)
             for src, txt in p["galeria"])
         secciones = "\n".join(
-            '  <section>\n    <h2 class="titulo-seccion"><span class="estrella" aria-hidden="true">★</span>%s</h2>\n    <div class="texto">%s\n    </div>\n  </section>\n'
+            '  <section>\n    <h2 class="titulo-seccion"><span class="ico ico-estrella" aria-hidden="true"></span>%s</h2>\n    <div class="texto">%s\n    </div>\n  </section>\n'
             % (t, c) for t, c in p["secciones"])
         nov = ""
         if p.get("novedades"):
