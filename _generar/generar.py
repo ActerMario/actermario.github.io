@@ -24,6 +24,7 @@ PROYECTOS = [
         "galeria": [
             ("img/capturas/smmwe-titulo.jpg", "La pantalla de título, como en la 3.5.1 (en Navidad, con gorro)."),
             ("img/capturas/smmwe-chat.jpg", "El chat con amigos, dentro del juego."),
+            ("img/capturas/smmwe-ropa.jpg", "Ropa personalizada: elige los colores de Mario o píntalo píxel a píxel."),
             ("img/capturas/smmwe-estilos.png", "Los cinco estilos de juego: SMB, SMB3, SMW, NSMBU y 3D World."),
         ],
         "secciones": [
