@@ -195,6 +195,51 @@ PROYECTOS = [
     },
 ]
 
+
+# Preguntas frecuentes de cada proyecto (pregunta, respuesta en HTML)
+PREGUNTAS = {
+    "smmwe-web.html": [
+        ("¿Es gratis?", "<p>Sí, es gratis y siempre lo será. Si alguien te lo ha vendido, te han estafado.</p>"),
+        ("¿Necesito una cuenta?", "<p>Para crear y jugar tus niveles, no. Para <b>Niveles Mundiales</b>, amigos, chat y multijugador en red sí: la cuenta se crea dentro del propio juego.</p>"),
+        ("¿Se puede jugar sin internet?", "<p>Sí: descarga el <code>.zip</code> de la última versión, descomprímelo y abre <code>Iniciar servidor.bat</code>. Lo online (Niveles Mundiales, multijugador en red) sí necesita conexión.</p>"),
+        ("¿Funciona en el móvil?", "<p>Sí. Puedes jugar en el navegador del móvil o instalar una de las dos APK de Android: <b>estirado</b> (pantalla completa) o <b>bordes</b> (proporción original). Se pueden tener las dos.</p>"),
+        ("¿Cómo me actualizo?", "<p>La web siempre está en la última versión. Las APK de Android se actualizan solas. El <code>.zip</code> de Windows hay que descargarlo otra vez cuando sale una versión nueva.</p>"),
+        ("¿Puedo abrir mis niveles de la 3.5.1?", "<p>Sí, el juego lee los niveles <code>.swe</code> con el formato de la 3.5.1.</p>"),
+    ],
+    "smmwe2.html": [
+        ("¿Cuándo sale?", "<p>Todavía no hay fecha. Está en desarrollo; cuando haya una versión para descargar saldrá aquí y en el canal.</p>"),
+        ("¿Es lo mismo que SMM:WE Web?", "<p>No. SMM:WE Web es el port de la 3.5.1 para el navegador. SMM:WE 2 es un juego aparte, con su propio menú, su propio editor y sus propios gráficos, y será una app para Windows y Android.</p>"),
+        ("¿Tendrá online?", "<p>Sí, es una de las cosas previstas.</p>"),
+        ("¿Será gratis?", "<p>Sí, como todos mis proyectos.</p>"),
+    ],
+    "ecsplorer.html": [
+        ("¿Es Internet Explorer de verdad?", "<p>No. Solo se parece por fuera. Por dentro usa <b>Chromium</b>, un motor moderno, así que las webs de hoy funcionan bien.</p>"),
+        ("¿Cuándo se puede descargar?", "<p>Pronto. Saldrá aquí con instalador y versión portable.</p>"),
+        ("¿En qué sistemas funciona?", "<p>En Windows.</p>"),
+    ],
+    "dvd.html": [
+        ("¿Cómo instalo el salvapantallas?", "<p>Descarga <code>DVD.scr</code>, haz clic derecho sobre él y elige <b>Instalar</b>. Después puedes elegirlo y configurarlo en la configuración del protector de pantalla de Windows.</p>"),
+        ("Windows me avisa al abrirlo, ¿es normal?", "<p>Sí, porque el programa no está firmado. Pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. El código está en GitHub para que lo veas.</p>"),
+        ("¿Puedo poner otro logo?", "<p>Sí, en el panel de configuración del salvapantallas puedes elegir cualquier imagen (.png, .jpg, .gif, .bmp…).</p>"),
+    ],
+    "sopa-de-letras.html": [
+        ("¿Necesito cuenta?", "<p>No, se juega directamente en el navegador.</p>"),
+        ("¿Dónde se guardan mis sopas?", "<p>En tu navegador. Para no perderlas, usa <b>Exportar copia (.json)</b> y luego <b>Importar copia</b> en otro navegador u ordenador.</p>"),
+        ("¿Funciona en el móvil?", "<p>Sí, se puede jugar en el navegador del móvil.</p>"),
+    ],
+    "verity.html": [
+        ("¿Es gratis?", "<p>La página sí. Necesitas una clave de <b>Groq</b>, que se consigue gratis en console.groq.com (con límites de uso). La voz de Fish Audio es opcional.</p>"),
+        ("¿Dónde se guarda mi clave?", "<p>Solo en tu navegador. La clave de Groq se manda únicamente a Groq. La de Fish Audio pasa por un proxy público, así que no es del todo privada mientras uses la voz.</p>"),
+        ("No me funciona el micrófono", "<p>El reconocimiento de voz va mejor en <b>Chrome</b> o <b>Edge</b>. Acuérdate de darle permiso a la página para usar el micrófono.</p>"),
+    ],
+}
+
+# Pregunta que sale en todos los proyectos, con el logo de Noentiendo
+PREGUNTA_NINTENDO = ("¿Esto es de Nintendo?",
+    '<p><img class="noentiendo" src="img/noentiendo.png" alt="Logo de Noentiendo" width="240" height="48"></p>'
+    "<p>No. Son proyectos de fans, gratis y sin ánimo de lucro, y no tienen nada que ver con Nintendo. "
+    "Super Mario y sus personajes son de Nintendo.</p>")
+
 PLANTILLA = """<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -250,6 +295,7 @@ PLANTILLA = """<!DOCTYPE html>
   </section>
 
 {secciones}
+{preguntas}
 {novedades}
   <section>
     <h2 class="titulo-seccion"><span class="seta" aria-hidden="true"></span>Otros proyectos</h2>
@@ -311,6 +357,10 @@ def main():
             nov = ('  <section>\n    <h2 class="titulo-seccion"><span class="seta" aria-hidden="true"></span>Novedades</h2>\n'
                    '    <div id="lista-novedades" class="novedades" data-repo="%s" data-nombre="%s">\n'
                    '      <p class="cargando">Cargando novedades…</p>\n    </div>\n  </section>\n') % (p["novedades"], p["nombre"])
+        lista = PREGUNTAS.get(p["archivo"], []) + [PREGUNTA_NINTENDO]
+        preguntas = ('  <section>\n    <h2 class="titulo-seccion"><span class="interrogacion bloque" aria-hidden="true"></span>Preguntas</h2>\n'
+                     '    <div class="preguntas">\n%s\n    </div>\n  </section>\n') % "\n".join(
+            '      <details class="pregunta"><summary>%s</summary><div class="respuesta">%s</div></details>' % (q, r) for q, r in lista)
         otros = "\n".join(
             '      <a class="otro" href="%s"><img class="icono" src="%s" alt="" width="48" height="48"><span>%s</span></a>'
             % (o["archivo"], o["icono"], o["nombre"]) for o in PROYECTOS if o is not p)
@@ -320,7 +370,7 @@ def main():
             yt=YT, gh=GH, icono=p["icono"],
             etiquetas="".join(etiqueta(*e) for e in p["etiquetas"]),
             resumen=p["resumen"], botones="".join(boton(*b) for b in p["botones"]),
-            archivos=archivos, galeria=galeria, secciones=secciones, novedades=nov, otros=otros)
+            archivos=archivos, galeria=galeria, secciones=secciones, preguntas=preguntas, novedades=nov, otros=otros)
         with open(os.path.join(RAIZ, p["archivo"]), "w", encoding="utf-8", newline="\n") as f:
             f.write(pagina)
         print("escrito", p["archivo"])
