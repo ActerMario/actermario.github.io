@@ -57,7 +57,7 @@ PROYECTOS = [
         "nombre": "SMM:WE 2",
         "icono": "img/icono-smmwe2.png",
         "etiquetas": [("En desarrollo", "naranja")],
-        "resumen": "La continuación de <b>SMM:WE 2</b>, el proyecto que empezó vene (VeneFran) y que sigo con su permiso.",
+        "resumen": "La continuación de <b>SMM:WE 2</b>, el proyecto de Franyer Farías que luego siguió vene y que ahora continúo yo.",
         "botones": [("Muy pronto", None, "gris")],
         "galeria": [
             ("img/capturas/smmwe2-titulo.jpg", "La pantalla de título de SMM:WE 2 (en Navidad, con gorro)."),
@@ -68,7 +68,7 @@ PROYECTOS = [
         ],
         "secciones": [
             ("¿Qué es?", """
-<p>SMM:WE 2 era un proyecto de vene (VeneFran) que se quedó parado. Con su permiso lo estoy continuando, con la lógica de SMM:WE por dentro para que todo funcione.</p>
+<p>SMM:WE 2 era un proyecto de <b>Franyer Farías</b>, que lo descontinuó. Después <b>vene</b> lo estuvo continuando, pero lo canceló. Ahora lo continúo yo, con la lógica de SMM:WE por dentro para que todo funcione.</p>
 <p>No es la 3.5.1 retocada: tiene su propio menú, sus propios sprites y su propio estilo.</p>"""),
             ("Lo que tendrá", """
 <ul>
