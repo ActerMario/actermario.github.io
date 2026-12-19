@@ -64,16 +64,15 @@ PROYECTOS = [
             ("img/capturas/smmwe2-editor.jpg", "El editor nuevo, aquí con el estilo Super Mario World en un castillo."),
             ("img/capturas/smmwe2-ajustes.jpg", "La pantalla de ajustes, con la elección de personaje."),
             ("img/capturas/smmwe2-advertencia.jpg", "La advertencia del principio: es un fangame de fans para fans."),
-            ("img/capturas/smmwe2-sprites.png", "Algunos de los gráficos de SMM:WE 2."),
-            ("img/capturas/smmwe2-fondos.png", "Fondos de los distintos temas."),
+            ("img/capturas/smmwe2-graficos.png", "Algunos de los gráficos de SMM:WE 2, con el estilo NSMBU en alta resolución."),
         ],
         "secciones": [
             ("¿Qué es?", """
-<p>SMM:WE 2 era un proyecto de vene (VeneFran) que se quedó parado. Con su permiso lo estoy continuando: uso sus gráficos, menús y sonidos, y la lógica de SMM:WE para que todo funcione.</p>
+<p>SMM:WE 2 era un proyecto de vene (VeneFran) que se quedó parado. Con su permiso lo estoy continuando, con la lógica de SMM:WE por dentro para que todo funcione.</p>
 <p>No es la 3.5.1 retocada: tiene su propio menú, sus propios sprites y su propio estilo.</p>"""),
             ("Lo que tendrá", """
 <ul>
-<li>Los gráficos de vene, con el estilo <b>NSMBU en alta resolución</b>.</li>
+<li>Gráficos con el estilo <b>NSMBU en alta resolución</b>.</li>
 <li>Objetos y temas nuevos, y una nueva interfaz del editor.</li>
 <li>Juego <b>online</b>.</li>
 <li>App para <b>Windows</b> y <b>Android</b>, con controles táctiles en el móvil.</li>
