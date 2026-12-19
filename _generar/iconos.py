@@ -60,17 +60,27 @@ for p in [(5, 3), (6, 3), (5, 5), (6, 5), (5, 6), (6, 6), (5, 7), (6, 7), (5, 8)
     im.putpixel(p, W)
 guardar(im, "info")
 
-# Estrella: Super Estrella amarilla con ojos
-im, d = nuevo()
-pts = []
-for i in range(10):
-    r = 5.0 if i % 2 == 0 else 2.3
-    a = -math.pi / 2 + i * math.pi / 5
-    pts.append((5.5 + r * math.cos(a), 6.4 + r * math.sin(a)))
-d.polygon(pts, fill=(255, 212, 0, 255))
-contorno(im); brillo(im, (255, 245, 150, 255), (240, 150, 0, 255))
-for p in [(4, 5), (4, 6), (7, 5), (7, 6)]:
-    im.putpixel(p, K)
+# Estrella: Super Estrella amarilla con ojos, dibujada a mano para que no se corte
+ESTRELLA = [
+    ".....KK.....",
+    "....KLLK....",
+    "....KLYK....",
+    "KKKKLYYYKKKK",
+    "KLLLYYYYYYDK",
+    ".KLYKYYKYDK.",
+    "..KYKYYKDK..",
+    "..KYYYYYDK..",
+    ".KYYYDDYYDK.",
+    ".KYYDKKDYDK.",
+    "KYDDK..KDDDK",
+    "KKKK....KKKK",
+]
+COL = {"K": K, "L": (255, 245, 150, 255), "Y": (255, 212, 0, 255), "D": (240, 150, 0, 255)}
+im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+for y, fila in enumerate(ESTRELLA):
+    for x, c in enumerate(fila):
+        if c in COL:
+            im.putpixel((x, y), COL[c])
 guardar(im, "estrella")
 
 # Móvil: rosa con pantalla celeste
