@@ -4,7 +4,25 @@
 
   // En diciembre sale el avatar de Navidad
   if (new Date().getMonth() === 11) {
-    document.getElementById("avatar").src = "img/perfil-navidad.png";
+    Array.prototype.forEach.call(document.querySelectorAll(".avatar"), function (a) {
+      a.src = "img/perfil-navidad.png";
+    });
+  }
+
+  // Visor de imágenes de la galería
+  var visor = document.getElementById("visor");
+  if (visor) {
+    var cerrar = function () { visor.hidden = true; };
+    Array.prototype.forEach.call(document.querySelectorAll(".galeria .foto"), function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        visor.querySelector("img").src = a.getAttribute("href");
+        visor.querySelector(".visor-texto").textContent = a.parentNode.querySelector("figcaption").textContent;
+        visor.hidden = false;
+      });
+    });
+    visor.addEventListener("click", function (e) { if (e.target !== visor.querySelector("img")) cerrar(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
   }
 
   // Repos de los que se leen las novedades
@@ -12,6 +30,12 @@
     { repo: "ActerMario/SMMWE-web", nombre: "SMM:WE Web" },
     { repo: "ActerMario/DVD-Bouncing-Logo", nombre: "DVD Bouncing Logo" }
   ];
+  var cont0 = document.getElementById("lista-novedades");
+  if (!cont0) return;
+  // En la página de un proyecto, solo sus versiones
+  if (cont0.getAttribute("data-repo")) {
+    REPOS = [{ repo: cont0.getAttribute("data-repo"), nombre: cont0.getAttribute("data-nombre") }];
+  }
   var MAX_VERSIONES = 6;      // versiones que se muestran en Novedades
   var CACHE_MIN = 15;         // minutos que se guardan en el navegador (límite de la API de GitHub)
 
@@ -117,7 +141,7 @@
   // Tarjeta destacada de SMM:WE Web: versión actual y archivos
   function rellenarSmmwe(rels) {
     var ultima = rels.filter(function (r) { return !r.pre; })[0];
-    if (!ultima) return;
+    if (!ultima || !document.getElementById("version-smmwe")) return;
     document.getElementById("version-smmwe").textContent = "Versión " + ultima.tag;
     var caja = document.getElementById("archivos-smmwe");
     var zip = ultima.archivos.filter(function (a) { return /\.zip$/i.test(a.nombre); })[0];
@@ -154,7 +178,7 @@
         "</div>" +
       "</article>";
     }).join("");
-    html += '<p class="mas-versiones"><a class="boton boton-amarillo" href="https://github.com/ActerMario/SMMWE-web/releases" target="_blank" rel="noopener">Ver todas las versiones</a></p>';
+    html += '<p class="mas-versiones"><a class="boton boton-amarillo" href="https://github.com/' + (REPOS.length === 1 ? REPOS[0].repo : "ActerMario/SMMWE-web") + '/releases" target="_blank" rel="noopener">Ver todas las versiones</a></p>';
     cont.innerHTML = html;
     Array.prototype.forEach.call(cont.querySelectorAll(".ver-mas"), function (b) {
       b.addEventListener("click", function () {
