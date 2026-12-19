@@ -9,6 +9,17 @@
     });
   }
 
+  // Los bloques ? de la portada sueltan una moneda al pulsarlos
+  Array.prototype.forEach.call(document.querySelectorAll(".fila-bloques .interrogacion"), function (b) {
+    b.addEventListener("click", function () {
+      b.classList.remove("golpe"); void b.offsetWidth; b.classList.add("golpe");
+      var m = document.createElement("span");
+      m.className = "moneda moneda-salta";
+      b.appendChild(m);
+      setTimeout(function () { m.remove(); }, 700);
+    });
+  });
+
   // Visor de imágenes de la galería
   var visor = document.getElementById("visor");
   if (visor) {
@@ -106,6 +117,10 @@
   // HTML que genera GitHub a partir del Markdown (ya viene saneado por GitHub):
   // se le quitan por si acaso scripts y atributos on*, y los enlaces abren en otra pestaña
   function limpiar(html) {
+    // Las imágenes subidas a las notas vienen con un enlace que caduca a los 5 minutos:
+    // se cambian por el enlace permanente de GitHub
+    html = html.replace(/https:\/\/private-user-images\.githubusercontent\.com\/\d+\/\d+-([0-9a-f-]{36})\.\w+\?[^"'\s]*/g,
+      "https://github.com/user-attachments/assets/$1");
     var caja = document.createElement("template");
     caja.innerHTML = html;
     var d = caja.content;
@@ -127,8 +142,9 @@
   // ---------- GitHub ----------
   function pedir(repo) {
     var clave = "rel3:" + repo;
+    var g = null;
     try {
-      var g = JSON.parse(localStorage.getItem(clave) || "null");
+      g = JSON.parse(localStorage.getItem(clave) || "null");
       if (g && Date.now() - g.t < CACHE_MIN * 60000) return Promise.resolve(g.d);
     } catch (e) {}
     return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
@@ -148,7 +164,25 @@
       });
       try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
       return d;
+    }).catch(function (e) {
+      // La API ha fallado (normalmente por el límite de 60 peticiones por hora):
+      // primero la copia vieja del navegador, después novedades.json de la propia web
+      if (g && g.d) return g.d;
+      return copiaWeb().then(function (c) {
+        if (c && c.repos && c.repos[repo]) return c.repos[repo];
+        throw e;
+      });
     });
+  }
+
+  var copia = null;
+  function copiaWeb() {
+    if (!copia) {
+      copia = fetch("novedades.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return copia;
   }
 
   function botonesArchivos(arch) {
@@ -177,7 +211,7 @@
     caja.hidden = false;
   }
 
-  function pintarNovedades(lista) {
+  function pintarNovedades(lista, repoEnlace) {
     var cont = document.getElementById("lista-novedades");
     if (!lista.length) {
       cont.innerHTML = '<p class="error-novedades">Todavía no hay versiones publicadas.</p>';
@@ -199,7 +233,7 @@
         "</div>" +
       "</article>";
     }).join("");
-    html += '<p class="mas-versiones"><a class="boton boton-amarillo" href="https://github.com/' + (REPOS.length === 1 ? REPOS[0].repo : "ActerMario/SMMWE-web") + '/releases" target="_blank" rel="noopener">Ver todas las versiones</a></p>';
+    html += '<p class="mas-versiones"><a class="boton boton-amarillo" href="https://github.com/' + (repoEnlace || REPOS[0].repo) + '/releases" target="_blank" rel="noopener">Ver todas las versiones</a></p>';
     cont.innerHTML = html;
     Array.prototype.forEach.call(cont.querySelectorAll(".ver-mas"), function (b) {
       b.addEventListener("click", function () {
@@ -227,6 +261,28 @@
     }
     var todas = [].concat.apply([], ok).sort(function (a, b) {
       return new Date(b.fecha) - new Date(a.fecha);
+    });
+    if (REPOS.length === 1) { pintarNovedades(todas); return; }
+
+    // Portada: botones para filtrar por proyecto
+    var filtros = document.createElement("div");
+    filtros.className = "filtros";
+    var opciones = [{ nombre: "Todo", repo: null }].concat(REPOS);
+    filtros.innerHTML = opciones.map(function (o, i) {
+      return '<button type="button" class="boton ' + (i === 0 ? "boton-amarillo" : "boton-blanco") +
+        '" aria-pressed="' + (i === 0) + '">' + esc(o.nombre) + "</button>";
+    }).join("");
+    var cont = document.getElementById("lista-novedades");
+    cont.parentNode.insertBefore(filtros, cont);
+    Array.prototype.forEach.call(filtros.children, function (b, i) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(filtros.children, function (o, j) {
+          o.className = "boton " + (i === j ? "boton-amarillo" : "boton-blanco");
+          o.setAttribute("aria-pressed", String(i === j));
+        });
+        var o = opciones[i];
+        pintarNovedades(o.repo ? todas.filter(function (r) { return r.proyecto === o.nombre; }) : todas, o.repo);
+      });
     });
     pintarNovedades(todas);
   });
