@@ -45,7 +45,7 @@ PROYECTOS = [
 <ul>
 <li><b>Navegador:</b> entra en <a href="https://actermario.github.io/SMMWE-web/" target="_blank" rel="noopener">actermario.github.io/SMMWE-web</a> y a jugar.</li>
 <li><b>Windows sin conexión:</b> descarga el <code>.zip</code> de la última versión, descomprímelo y abre <code>Iniciar servidor.bat</code>.</li>
-<li><b>Android:</b> hay dos APK, una a pantalla completa (estirado) y otra con bordes. Se pueden tener las dos y se actualizan solas.</li>
+<li><b>Android:</b> hay dos APK, una a pantalla completa (estirado) y otra con bordes. Funcionan sin internet, se pueden tener las dos y se actualizan solas.</li>
 <li><b>Android TV:</b> se juega con el mando de la tele.</li>
 </ul>"""),
             ("Cómo está hecho", """
@@ -201,7 +201,7 @@ PREGUNTAS = {
     "smmwe-web.html": [
         ("¿Es gratis?", "<p>Sí, es gratis y siempre lo será. Si alguien te lo ha vendido, te han estafado.</p>"),
         ("¿Necesito una cuenta?", "<p>Para crear y jugar tus niveles, no. Para <b>Niveles Mundiales</b>, amigos, chat y multijugador en red sí: la cuenta se crea dentro del propio juego.</p>"),
-        ("¿Se puede jugar sin internet?", "<p>Sí: descarga el <code>.zip</code> de la última versión, descomprímelo y abre <code>Iniciar servidor.bat</code>. Lo online (Niveles Mundiales, multijugador en red) sí necesita conexión.</p>"),
+        ("¿Se puede jugar sin internet?", "<p>Sí. La <b>app de Android</b> funciona sin internet. En Windows, descarga el <code>.zip</code> de la última versión, descomprímelo y abre <code>Iniciar servidor.bat</code>. Lo online (Niveles Mundiales, multijugador en red) sí necesita conexión.</p>"),
         ("¿Funciona en el móvil?", "<p>Sí. Puedes jugar en el navegador del móvil o instalar una de las dos APK de Android: <b>estirado</b> (pantalla completa) o <b>bordes</b> (proporción original). Se pueden tener las dos.</p>"),
         ("¿Cómo me actualizo?", "<p>La web siempre está en la última versión. Las APK de Android se actualizan solas. El <code>.zip</code> de Windows hay que descargarlo otra vez cuando sale una versión nueva.</p>"),
         ("¿Puedo abrir mis niveles de la 3.5.1?", "<p>Sí, el juego lee los niveles <code>.swe</code> con el formato de la 3.5.1.</p>"),
