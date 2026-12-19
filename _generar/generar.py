@@ -60,6 +60,7 @@ PROYECTOS = [
         "resumen": "La continuación de <b>SMM:WE 2</b>, el proyecto que empezó vene (VeneFran) y que sigo con su permiso.",
         "botones": [("Muy pronto", None, "gris")],
         "galeria": [
+            ("img/capturas/smmwe2-titulo.jpg", "La pantalla de título de SMM:WE 2 (en Navidad, con gorro)."),
             ("img/capturas/smmwe2-editor.jpg", "El editor nuevo, aquí con el estilo Super Mario World en un castillo."),
             ("img/capturas/smmwe2-ajustes.jpg", "La pantalla de ajustes, con la elección de personaje."),
             ("img/capturas/smmwe2-advertencia.jpg", "La advertencia del principio: es un fangame de fans para fans."),
