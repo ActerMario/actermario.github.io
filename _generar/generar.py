@@ -89,6 +89,7 @@ PROYECTOS = [
         "resumen": "Un navegador retro con el aspecto de <b>Windows XP</b>, pero con un motor moderno por dentro.",
         "botones": [("Descarga próximamente", None, "gris")],
         "galeria": [
+            ("img/capturas/ecsplorer-busqueda.jpg", "Buscando con Ecsplora: la ventana de Windows XP, las barras de Favoritos y de comandos, y las pestañas."),
             ("img/capturas/ecsplorer-inicio.jpg", "Ecsplora, la página de inicio, con estilo de buscador de 2008."),
         ],
         "secciones": [
