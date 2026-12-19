@@ -1,0 +1,188 @@
+// Página de Acter Mario: avatar de temporada y novedades sacadas de los releases de GitHub.
+(function () {
+  "use strict";
+
+  // En diciembre sale el avatar de Navidad
+  if (new Date().getMonth() === 11) {
+    document.getElementById("avatar").src = "img/perfil-navidad.png";
+  }
+
+  // Repos de los que se leen las novedades
+  var REPOS = [
+    { repo: "ActerMario/SMMWE-web", nombre: "SMM:WE Web" },
+    { repo: "ActerMario/DVD-Bouncing-Logo", nombre: "DVD Bouncing Logo" }
+  ];
+  var MAX_VERSIONES = 6;      // versiones que se muestran en Novedades
+  var CACHE_MIN = 15;         // minutos que se guardan en el navegador (límite de la API de GitHub)
+
+  // ---------- utilidades ----------
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fecha(iso) {
+    try {
+      return new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+    } catch (e) { return iso.slice(0, 10); }
+  }
+
+  function tamano(bytes) {
+    if (bytes > 1048576) return (bytes / 1048576).toFixed(0) + " MB";
+    return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+
+  // Markdown sencillo y seguro (se escapa todo el HTML antes)
+  function enLinea(t) {
+    t = esc(t);
+    t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+    t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    t = t.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>");
+    t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    t = t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    return t;
+  }
+
+  function markdown(md) {
+    var lineas = String(md || "").replace(/\r/g, "").split("\n");
+    var html = "", pila = [], parrafo = [];
+
+    function cerrarParrafo() {
+      if (parrafo.length) { html += "<p>" + enLinea(parrafo.join(" ")) + "</p>"; parrafo = []; }
+    }
+    function cerrarListas(hasta) {
+      while (pila.length > hasta) { html += "</li></ul>"; pila.pop(); }
+    }
+
+    lineas.forEach(function (l) {
+      var m;
+      if (/^\s*$/.test(l)) { cerrarParrafo(); return; }
+      if ((m = l.match(/^(#{1,6})\s+(.*)$/))) {
+        cerrarParrafo(); cerrarListas(0);
+        html += "<h4>" + enLinea(m[2]) + "</h4>";
+        return;
+      }
+      if ((m = l.match(/^(\s*)[-*+]\s+(.*)$/))) {
+        cerrarParrafo();
+        var nivel = Math.floor(m[1].replace(/\t/g, "  ").length / 2) + 1;
+        if (nivel > pila.length + 1) nivel = pila.length + 1;
+        if (nivel > pila.length) { html += "<ul><li>"; pila.push(1); }
+        else { cerrarListas(nivel); html += "</li><li>"; }
+        html += enLinea(m[2]);
+        return;
+      }
+      if (pila.length) { html += " " + enLinea(l.trim()); return; }
+      parrafo.push(l.trim());
+    });
+    cerrarParrafo(); cerrarListas(0);
+    return html;
+  }
+
+  // ---------- GitHub ----------
+  function pedir(repo) {
+    var clave = "rel:" + repo;
+    try {
+      var g = JSON.parse(localStorage.getItem(clave) || "null");
+      if (g && Date.now() - g.t < CACHE_MIN * 60000) return Promise.resolve(g.d);
+    } catch (e) {}
+    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
+      headers: { "Accept": "application/vnd.github+json" }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("GitHub respondió " + r.status);
+      return r.json();
+    }).then(function (d) {
+      d = d.filter(function (x) { return !x.draft; }).map(function (x) {
+        return {
+          tag: x.tag_name, nombre: x.name || x.tag_name, url: x.html_url,
+          fecha: x.published_at, cuerpo: x.body || "", pre: x.prerelease,
+          archivos: (x.assets || []).map(function (a) {
+            return { nombre: a.name, url: a.browser_download_url, tam: a.size };
+          })
+        };
+      });
+      try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+
+  function botonesArchivos(arch) {
+    return arch.map(function (a) {
+      var icono = /\.apk$/i.test(a.nombre) ? "📱" : /\.zip$/i.test(a.nombre) ? "🗜" : "⬇";
+      return '<a class="boton boton-blanco" href="' + esc(a.url) + '">' + icono + " " +
+        esc(a.nombre) + " <small>(" + tamano(a.tam) + ")</small></a>";
+    }).join("");
+  }
+
+  // Tarjeta destacada de SMM:WE Web: versión actual y archivos
+  function rellenarSmmwe(rels) {
+    var ultima = rels.filter(function (r) { return !r.pre; })[0];
+    if (!ultima) return;
+    document.getElementById("version-smmwe").textContent = "Versión " + ultima.tag;
+    var caja = document.getElementById("archivos-smmwe");
+    var zip = ultima.archivos.filter(function (a) { return /\.zip$/i.test(a.nombre); })[0];
+    var est = ultima.archivos.filter(function (a) { return /estirado.*\.apk$/i.test(a.nombre); })[0];
+    var bor = ultima.archivos.filter(function (a) { return /bordes.*\.apk$/i.test(a.nombre); })[0];
+    var li = [];
+    if (zip) li.push('<li><a href="' + esc(zip.url) + '">Windows (sin conexión)</a>: descomprime el zip y abre <code>Iniciar servidor.bat</code>.</li>');
+    if (est) li.push('<li><a href="' + esc(est.url) + '">Android, pantalla completa</a> (' + tamano(est.tam) + ")</li>");
+    if (bor) li.push('<li><a href="' + esc(bor.url) + '">Android, con bordes</a> (' + tamano(bor.tam) + ")</li>");
+    if (!li.length) return;
+    caja.innerHTML = "<b>Descargas de la " + esc(ultima.tag) + ":</b><ul>" + li.join("") + "</ul>";
+    caja.hidden = false;
+  }
+
+  function pintarNovedades(lista) {
+    var cont = document.getElementById("lista-novedades");
+    if (!lista.length) {
+      cont.innerHTML = '<p class="error-novedades">Todavía no hay versiones publicadas.</p>';
+      return;
+    }
+    var html = lista.slice(0, MAX_VERSIONES).map(function (r, i) {
+      var cuerpo = markdown(r.cuerpo);
+      var largo = r.cuerpo.length > 900;
+      return '<article class="version' + (largo ? " plegada" : "") + '">' +
+        '<div class="version-cabeza">' +
+          '<h3 class="version-titulo">' + esc(r.proyecto) + " " + esc(r.tag) + "</h3>" +
+          '<span class="version-fecha">' + fecha(r.fecha) + "</span>" +
+          (i === 0 ? '<span class="version-nueva">¡NUEVO!</span>' : "") +
+        "</div>" +
+        '<div class="version-cuerpo">' + (cuerpo || "<p>Sin notas.</p>") + "</div>" +
+        (largo ? '<button class="boton boton-amarillo ver-mas" type="button">Ver todo</button>' : "") +
+        '<div class="version-archivos">' + botonesArchivos(r.archivos) +
+          '<a class="boton boton-blanco" href="' + esc(r.url) + '" target="_blank" rel="noopener">Ver en GitHub</a>' +
+        "</div>" +
+      "</article>";
+    }).join("");
+    html += '<p class="mas-versiones"><a class="boton boton-amarillo" href="https://github.com/ActerMario/SMMWE-web/releases" target="_blank" rel="noopener">Ver todas las versiones</a></p>';
+    cont.innerHTML = html;
+    Array.prototype.forEach.call(cont.querySelectorAll(".ver-mas"), function (b) {
+      b.addEventListener("click", function () {
+        b.parentNode.classList.remove("plegada");
+        b.remove();
+      });
+    });
+  }
+
+  Promise.all(REPOS.map(function (r) {
+    return pedir(r.repo).then(function (rels) {
+      if (r.repo === "ActerMario/SMMWE-web") rellenarSmmwe(rels);
+      return rels.map(function (x) { x.proyecto = r.nombre; return x; });
+    }).catch(function (e) {
+      console.warn("No se pudieron leer los releases de " + r.repo, e);
+      return null;
+    });
+  })).then(function (res) {
+    var ok = res.filter(Boolean);
+    if (!ok.length) {
+      document.getElementById("lista-novedades").innerHTML =
+        '<p class="error-novedades">No se han podido cargar las novedades ahora mismo. ' +
+        'Puedes verlas en <a href="https://github.com/ActerMario/SMMWE-web/releases" target="_blank" rel="noopener">GitHub</a>.</p>';
+      return;
+    }
+    var todas = [].concat.apply([], ok).sort(function (a, b) {
+      return new Date(b.fecha) - new Date(a.fecha);
+    });
+    pintarNovedades(todas);
+  });
+})();
