@@ -24,7 +24,7 @@ PROYECTOS = [
         "galeria": [
             ("img/capturas/smmwe-titulo.jpg", "La pantalla de título, como en la 3.5.1 (en Navidad, con gorro)."),
             ("img/capturas/smmwe-chat.jpg", "El chat con amigos, dentro del juego."),
-            ("img/capturas/smmwe-ropa.jpg", "Ropa personalizada: elige los colores de Mario o píntalo píxel a píxel."),
+            ("img/capturas/smmwe-ropa.jpg", "Ropa personalizada: elige el color de cada parte de la ropa de Mario."),
             ("img/capturas/smmwe-estilos.png", "Los cinco estilos de juego: SMB, SMB3, SMW, NSMBU y 3D World."),
         ],
         "secciones": [
@@ -39,7 +39,7 @@ PROYECTOS = [
 <li><b>Multijugador en red</b> con salas con código, partida rápida, chat y pausa sin congelar a los demás.</li>
 <li><b>Editor en red:</b> edita un nivel entre todos los de una sala viendo el cursor de los demás.</li>
 <li>Objetos nuevos: <b>raíles</b>, interruptores on/off verde y rosa, tuberías con enemigos, <b>Coinbase y Keybase</b>, Thwomps de colores, Torpedo Ted…</li>
-<li><b>Tema glitch</b>, <b>ropa personalizada</b> de Mario píxel a píxel y sombras como en Mario Maker 2.</li>
+<li><b>Tema glitch</b>, <b>ropa personalizada</b> de Mario (gorra, camiseta, peto, zapatos…) y sombras como en Mario Maker 2.</li>
 </ul>"""),
             ("Dónde se juega", """
 <ul>
